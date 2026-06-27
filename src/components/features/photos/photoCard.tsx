@@ -16,7 +16,7 @@ const PhotoCard = ({ image, photo, }: { image: string, photo: Photo }) => {
         <div className="group h-100 w-80  xl:aspect-square xl:w-full xl:h-full relative overflow-hidden">
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300"></div>
             <img className="w-full  h-full object-cover rounded-xl " src={image} alt="" />
-            <span className={`${isFavourite(photo.id) ? "text-red-500" : "text-white"} absolute bottom-4 text-(--white) duration-300 left-3 opacity-0 group-hover:opacity-100`}><Heart fill={isFav ? "red" : "none"} onClick={() => toggleFavourites(user.uid, photo)} /></span>
+            <span className={`${isFavourite(photo.id) ? "text-red-500" : "text-white"} absolute bottom-4 text-(--white) duration-300 left-3 opacity-0 group-hover:opacity-100`}><Heart fill={isFav ? "red" : "none"} onClick={() => user && toggleFavourites(user?.uid, photo)} /></span>
             <span>{downloading && <p>Yuklanmoqda...</p>}</span>
             <span onClick={() => download(photo.src.large, `photo-${photo.id}.jpg`)} className="absolute bottom-4 text-white duration-300 right-13 opacity-0 group-hover:opacity-100"><Download /></span>
             <span className="absolute bottom-4  text-white duration-300 right-3 opacity-0 group-hover:opacity-100"><CirclePlus /></span>

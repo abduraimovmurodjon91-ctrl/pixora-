@@ -14,7 +14,7 @@ interface AuthStore {
   signOut: () => Promise<void>;
 }
 
-export const useAuthStore = create<AuthStore>((set) => ({
+export const useAuthStore = create<AuthStore>(() => ({
   user: null,
   loading: true,
 
